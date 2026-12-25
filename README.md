@@ -1,3 +1,5 @@
+**Play now:** https://mohammadharrisbin.github.io/heart-of-yggdrasil/
+
 ![Heart of Yggdrasil](banner.png)
 
 # Heart of Yggdrasil
@@ -8,7 +10,9 @@ Original pixel art, code and audio. No accounts, no backend, no external assets 
 
 ## Play
 
-The game is a static site. Run it locally:
+The game is live at https://mohammadharrisbin.github.io/heart-of-yggdrasil/.
+
+To run it locally:
 
 ```bash
 npm install
@@ -77,7 +81,7 @@ When Loki falls, walk up and press `E` (or **RIP** on phone). The heart comes fr
 
 ## Tech
 
-- Vanilla JavaScript and [Vite](https://vitejs.dev/), built as a static site.
+- Vanilla JavaScript and [Vite](https://vitejs.dev/), built as a static site and deployed with GitHub Pages.
 - A custom software raycasting renderer draws the levels, textures, sprites and weapon into a low-resolution pixel canvas.
 - All textures, monsters, Loki, weapons, pickups and the title scene are generated in code at boot.
 - Sound effects and ambience are synthesised with the Web Audio API.
