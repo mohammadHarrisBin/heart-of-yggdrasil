@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#070c0e" />
+    <meta name="description" content="Heart of Yggdrasil — a fast retro first-person shooter. Storm the World Tree, break Loki's ward, and rip the heart of Yggdrasil from his chest." />
+    <title>Heart of Yggdrasil — A Norse Retro FPS</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body data-state="title">
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Heart of Yggdrasil first-person game view"></canvas>
+      <div id="fx-low-health" class="fx" aria-hidden="true"></div>
+      <div id="fx-damage" class="fx" aria-hidden="true"></div>
+      <div id="fx-gold" class="fx" aria-hidden="true"></div>
+      <div id="fx-vignette" class="fx" aria-hidden="true"></div>
+
+      <div id="hud">
+        <div id="hud-top">
+          <div id="objective-panel" class="hud-card">
+            <span class="hud-label">OBJECTIVE</span>
+            <span id="objective-text">CLAIM THE RUNE OF ROOTS</span>
+          </div>
+
+          <div id="boss-bar" class="hidden" data-form="warded">
+            <div class="boss-heading">
+              <span id="boss-name">LOKI</span>
+              <span id="boss-sub">WARDED — SHATTER THE THREE RUNESTONES</span>
+            </div>
+            <div class="bar boss-track"><div id="boss-fill" class="bar-fill"></div></div>
+          </div>
+
+          <div id="hud-topright">
+            <div id="minimap-wrap"><canvas id="minimap" width="128" height="128" aria-label="Minimap"></canvas></div>
+            <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game">
+              <span></span><span></span>
+            </button>
+          </div>
+        </div>
+
+        <div id="crosshair" aria-hidden="true">
+          <span class="ch-tick ch-t"></span><span class="ch-tick ch-b"></span>
+          <span class="ch-tick ch-l"></span><span class="ch-tick ch-r"></span>
+          <span class="ch-dot"></span>
+        </div>
+        <div id="hitmarker" aria-hidden="true"></div>
+
+        <div id="hud-bottom">
+          <div id="health-panel" class="hud-card">
+            <div class="hud-icon heart-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="presentation">
+                <path d="M12 21.2 3.7 13C-.7 8.4 2.1 2.2 7.3 2.2c2 0 3.7 1 4.7 2.6 1-1.6 2.7-2.6 4.7-2.6 5.2 0 8 6.2 3.6 10.8L12 21.2Z" />
+              </svg>
+            </div>
+            <div class="hud-stat">
+              <span class="hud-label">VITALITY</span>
+              <span id="health-value" class="hud-big">100</span>
+              <div class="bar health-track"><div id="health-fill" class="bar-fill"></div></div>
+            </div>
+          </div>
+
+          <div id="rune-panel" class="hud-card">
+            <span id="rune-label" class="hud-label">RUNE OF ROOTS</span>
+            <div id="rune-pips"></div>
+          </div>
+
+          <div id="ammo-panel" class="hud-card" data-weapon="repeater">
+            <div class="hud-stat right">
+              <span id="weapon-name" class="hud-label">RUNE REPEATER</span>
+              <div class="ammo-line">
+                <span id="ammo-value" class="hud-big">56</span>
+                <span id="ammo-max">/ 140</span>
+              </div>
+            </div>
+            <div class="hud-icon gun-icon" aria-hidden="true">✦</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toast" role="status" aria-live="polite"></div>
+      <button id="interact-prompt" type="button"><span id="interact-text">RIP HIS HEART</span></button>
+
+      <div id="chapter-card" aria-hidden="true">
+        <span id="chapter-kicker">CHAPTER I</span>
+        <h2 id="chapter-title">THE ROOTWARD PATH</h2>
+        <span id="chapter-sub">Where the roots drink deep.</span>
+      </div>
+
+      <div id="rip-overlay" aria-hidden="true">
+        <span id="rip-kicker">THE WORLD TREE HOLDS ITS BREATH</span>
+        <h2 id="rip-title">THE HEART OF YGGDRASIL</h2>
+        <p id="rip-sub">Tear it free.</p>
+      </div>
+
+      <div id="touch-controls">
+        <div id="look-zone" aria-hidden="true"></div>
+        <div id="joy-zone" aria-hidden="true"></div>
+        <div id="joystick" aria-hidden="true"><div id="joystick-knob"></div></div>
+        <button id="btn-switch" type="button" aria-label="Swap weapon">SWAP</button>
+        <button id="btn-fire" type="button" aria-label="Fire weapon"><span id="btn-fire-label">FIRE</span></button>
+      </div>
+
+      <section id="title-screen" aria-label="Title screen">
+        <canvas id="title-canvas" width="480" height="270" aria-hidden="true"></canvas>
+        <div class="title-shade" aria-hidden="true"></div>
+        <div class="title-inner">
+          <header class="title-logo">
+            <span class="logo-kicker">A NORSE RETRO SHOOTER</span>
+            <h1>
+              <span class="logo-top"><span class="logo-heart">HEART</span><span class="logo-of">OF</span></span>
+              <span class="logo-big">YGGDRASIL</span>
+            </h1>
+            <p class="logo-tag">Rip the trickster's heart from the World Tree.</p>
+          </header>
+
+          <div class="title-panels">
+            <div class="panel story-panel">
+              <span class="panel-label">THE SAGA</span>
+              <p>Loki has bound the heart of Yggdrasil to his chest and crowned himself on its throne.</p>
+              <p>You are the last root-runner. Cut through the twisted roots, break his ward, and rip the heart out with your own hands.</p>
+              <div class="rune-strip" aria-hidden="true"><span>ROOT</span><i></i><span>BARK</span><i></i><span>RUNE</span><i></i><span>HEART</span></div>
+            </div>
+
+            <div class="panel start-panel">
+              <span class="panel-label">HOW TO PLAY</span>
+              <div class="controls-grid desktop-controls">
+                <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span>
+                <span><kbd>Mouse</kbd> Aim</span>
+                <span><kbd>Click</kbd> Shoot</span>
+                <span><kbd>Shift</kbd> Sprint</span>
+                <span><kbd>1</kbd><kbd>2</kbd> Swap weapon</span>
+                <span><kbd>E</kbd> Interact / rip</span>
+                <span><kbd>Esc</kbd> Pause</span>
+                <span><kbd>Arrows</kbd> Turn</span>
+              </div>
+              <p class="touch-hint">Left side: move stick. Right side: drag to look. FIRE shoots while held. SWAP changes weapon. When the heart is ready, FIRE becomes RIP.</p>
+              <button id="btn-start" class="primary-btn" type="button"><span>BEGIN THE HUNT</span><small>Enter</small></button>
+              <p class="start-note">Three chapters · Four monsters · One trickster god</p>
+            </div>
+          </div>
+
+          <footer class="title-foot">No accounts. No downloads. Just roots, ravens and revenge.</footer>
+        </div>
+      </section>
+
+      <section id="pause-screen" class="overlay hidden" aria-label="Pause menu">
+        <div class="overlay-card pause-card">
+          <span class="panel-label">THE HUNT HOLDS ITS BREATH</span>
+          <h2 class="overlay-title">PAUSED</h2>
+          <div class="pause-options">
+            <label class="option-row" for="sens-slider">
+              <span>LOOK SENSITIVITY</span>
+              <input id="sens-slider" type="range" min="50" max="200" step="5" value="100" />
+              <output id="sens-value" for="sens-slider">100%</output>
+            </label>
+            <button id="btn-mute" class="ghost-btn" type="button" aria-pressed="false">SOUND: ON</button>
+          </div>
+          <div class="overlay-actions">
+            <button id="btn-resume" class="primary-btn" type="button"><span>RESUME</span><small>Esc</small></button>
+            <button id="btn-restart" class="ghost-btn" type="button">RESTART CHAPTER</button>
+            <button id="btn-quit" class="ghost-btn" type="button">RETURN TO TITLE</button>
+          </div>
+          <p class="overlay-note desktop-note">Clicking RESUME captures your mouse again.</p>
+        </div>
+      </section>
+
+      <section id="end-screen" class="overlay hidden" data-mode="win" aria-label="Run results">
+        <div class="overlay-card end-card">
+          <span id="end-kicker" class="panel-label">THE WORLD TREE TREMBLES</span>
+          <h2 id="end-title" class="overlay-title gold">THE HEART IS YOURS</h2>
+          <p id="end-sub" class="overlay-sub"></p>
+          <div class="stats-row">
+            <div class="stat-box"><span class="stat-label">TIME</span><span id="stat-time" class="stat-value">0:00</span></div>
+            <div class="stat-box"><span class="stat-label">SLAIN</span><span id="stat-kills" class="stat-value">0</span></div>
+            <div class="stat-box"><span class="stat-label">ACCURACY</span><span id="stat-accuracy" class="stat-value">0%</span></div>
+          </div>
+          <div id="end-rank" class="rank-line">RANK // GODSLAYER</div>
+          <div class="overlay-actions horizontal">
+            <button id="btn-again" class="primary-btn" type="button"><span>RUN IT AGAIN</span><small>Enter</small></button>
+            <button id="btn-title-end" class="ghost-btn" type="button">TITLE</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="loading" role="status">SUMMONING THE WORLD TREE…</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
