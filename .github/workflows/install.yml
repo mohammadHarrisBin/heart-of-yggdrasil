@@ -1,0 +1,49 @@
+name: install-heart-of-yggdrasil
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the project bundle
+        run: |
+          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/hoy-src.tar.xz 'https://tmpfiles.org/dl/1798218803.ecff0057cf08164d/wMAIq70dw2AU/hoy-src.tar.xz'
+          echo '11c082e85b70104ee740fde0e0eccfba79b97e72bc3c6d10848d59e9897b2af2  /tmp/hoy-src.tar.xz' | sha256sum -c -
+          tar -xJf /tmp/hoy-src.tar.xz -C .
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install capture browser
+        run: |
+          npm install --no-save --package-lock=false playwright@1.66.1
+          npx playwright install --with-deps chromium
+
+      - name: Build the game
+        run: npm run build
+
+      - name: Capture real screenshots and banner
+        run: node scripts/capture.mjs
+
+      - name: Commit the project and remove the one-time workflow
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -f .github/workflows/install.yml scripts/capture.mjs scripts/banner.html
+          git add -A
+          git commit -m 'Add Heart of Yggdrasil: retro FPS with screenshots and banner'
+          git push origin HEAD:main
