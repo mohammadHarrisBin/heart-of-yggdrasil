@@ -37,7 +37,8 @@ jobs:
         run: npm run build
 
       - name: Capture real screenshots and banner
-        run: node scripts/capture.mjs
+        run: |
+          node scripts/capture.mjs > /tmp/capture.log 2>&1 || (tail -c 5000 /tmp/capture.log; ls -la screenshots || true; exit 1)
 
       - name: Commit the project and remove the one-time workflow
         run: |
