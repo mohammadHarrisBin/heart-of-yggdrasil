@@ -1,0 +1,4 @@
+Error: Too many arguments. If you need to pass more than 1 argument to the function wrap them in an object.
+    at assertMaxArguments (/home/runner/work/heart-of-yggdrasil/heart-of-yggdrasil/node_modules/playwright-core/lib/coreBundle.js:60607:11)
+    at _Page.evaluate (/home/runner/work/heart-of-yggdrasil/heart-of-yggdrasil/node_modules/playwright-core/lib/coreBundle.js:64733:9)
+    at run (file:///home/runner/work/heart-of-yggdrasil/heart-of-yggdrasil/scripts/capture.mjs:105:16)
