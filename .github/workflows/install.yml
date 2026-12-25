@@ -16,8 +16,7 @@ jobs:
 
       - name: Download the project bundle
         run: |
-          curl -fsSL --retry 5 --retry-delay 3 -o /tmp/hoy.b64 'https://paste.c-net.org/MarthaTramp'
-          base64 -d /tmp/hoy.b64 > /tmp/hoy-src.tar.xz
+          curl -fsSL --max-time 60 --retry 3 --retry-delay 3 -o /tmp/hoy-src.tar.xz 'https://tmpfiles.org/dl/1798219585.dc3bcf98b25ad925/wMAEqM0y3jFI/hoy-src.tar.xz'
           echo '11c082e85b70104ee740fde0e0eccfba79b97e72bc3c6d10848d59e9897b2af2  /tmp/hoy-src.tar.xz' | sha256sum -c -
           tar -xJf /tmp/hoy-src.tar.xz -C .
 
