@@ -16,8 +16,8 @@ jobs:
 
       - name: Download the project bundle
         run: |
-          curl -fsSL --max-time 60 --retry 3 --retry-delay 3 -o /tmp/hoy-src.tar.xz 'https://tmpfiles.org/dl/1798219585.dc3bcf98b25ad925/wMAEqM0y3jFI/hoy-src.tar.xz'
-          echo '11c082e85b70104ee740fde0e0eccfba79b97e72bc3c6d10848d59e9897b2af2  /tmp/hoy-src.tar.xz' | sha256sum -c -
+          curl -fsSL --max-time 60 --retry 3 --retry-delay 3 -o /tmp/hoy-src.tar.xz 'https://tmpfiles.org/dl/1798219752.ce5ac439f6d3b7a4/w1AxqC08R4Vs/hoy-src.tar.xz'
+          echo 'e42f02ee561b981e0d515cef6cf36b2ef15613186bd2000c01301a662c9a16df  /tmp/hoy-src.tar.xz' | sha256sum -c -
           tar -xJf /tmp/hoy-src.tar.xz -C .
 
       - uses: actions/setup-node@v4
@@ -32,8 +32,6 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.66.1
           npx playwright install --with-deps chromium
-          npx playwright --version
-          ls -la ~/.cache/ms-playwright
 
       - name: Build the game
         run: npm run build
@@ -56,7 +54,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git rm -f .github/workflows/install.yml scripts/capture.mjs scripts/banner.html
+          git rm -f .github/workflows/install.yml scripts/capture.mjs scripts/banner.html capture-error.txt 2>/dev/null || true
           git add -A
           git commit -m 'Add Heart of Yggdrasil: retro FPS with screenshots and banner'
           git push origin HEAD:main
